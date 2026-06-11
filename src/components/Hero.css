@@ -1,0 +1,101 @@
+.hero {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #04703d, #000);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 100px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.alien-slider {
+  display: flex;
+  gap: 50px;
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  flex: 1;
+}
+
+.alien-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.alien-card {
+  min-width: 300px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+  overflow: visible;
+  z-index: 0;
+}
+
+.alien-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.alien-card:hover img {
+  transform: scale(1.08);
+}
+.alien-popup {
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #00ff88;
+  border-radius: 10px;
+  padding: 8px 20px;
+  box-shadow: 0 0 18px #00ff88aa;
+  z-index: 9999;
+  animation: popIn 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.popup-name {
+  color: #00ff88;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  text-shadow: 0 0 8px #00ff88;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateX(-50%) scale(0.8); }
+  to   { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+.hero-arrow {
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid #00ff88;
+  color: #00ff88;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.hero-arrow:hover {
+  background: #00ff88;
+  color: white;
+}
